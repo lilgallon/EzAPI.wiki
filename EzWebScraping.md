@@ -8,11 +8,23 @@
 >todo
 
 ## 2. EzWebScraping class
->todo
+
+- Public functions:
+    - [Constructor](#211-constructor)
+    - [connect](#212-connect)
+    - [reset_session](#213-reset_session)
+    - [get_response](#214-get_response)
+    - [get_html_page](#215-get_html_page)
+    - [get_session](#216-get_session)
+    - [get_url](#217-get_url)
+- Private functions:
+    - [__verify_website_session__](#221-__verify_website_session__)
+    - [__get_url_base__](#222-__get_url_base__)
+    - [__is_url_valid__](#223-__is_url_valid__)
 
 ### 2.1. Public functions
 
-#### 2.1. Constructor
+#### 2.1.1. Constructor
 ```python
     def __init__(self):
 ```
@@ -36,7 +48,7 @@ The constructor does not expect any argument.
 - It creates the session object,
 - And it initializes attributes.
 
-#### 2.2. connect
+#### 2.1.2. connect
 
 ```python
     def connect(self, url, payload=None, auth_token_name=None,
@@ -68,7 +80,7 @@ You are almost done! The last thing to check is the url. Sometimes, you write yo
 - `auth_token_name {[type]}`: It contains the name of the authentification token input `(default: {None})`,
 - `session_reset {bool}`: Change it to true if you want to reset your browsing session (it will forget everything) `(default: {False})`.
 
-#### 2.3. reset_session
+#### 2.1.3. reset_session
 ```python
     def reset_session(self):
 ```
@@ -76,7 +88,7 @@ You are almost done! The last thing to check is the url. Sometimes, you write yo
 
 It resets the current session. The API will disconnect from the website. However, you are still able to use `get_html_page` or `get_url`.
 
-#### 2.4. get_response
+#### 2.1.4. get_response
 ```python
     def get_response(self):
 ```
@@ -84,7 +96,7 @@ It resets the current session. The API will disconnect from the website. However
 
 It gets the response of the current page. The object returned is the response from the last connect() call. You can use this object to do advanced stuff that this API does not support. Here are some details: [requests documentation](docs.python-requests.org/en/master/user/advanced/#session-objects).
 
-#### 2.5. get_html_page
+#### 2.1.5. get_html_page
 ```python
     def get_html_page(self):
 ```
@@ -95,7 +107,7 @@ It gets the HTML content of the page in bytes. Obviously, you need to connect to
 bs = BeautifulSoup(web.get_html_page(), "html.parser")
 ```
 
-#### 2.6. get_session
+#### 2.1.6. get_session
 ```python
     def get_session(self):
 ```
@@ -103,7 +115,7 @@ bs = BeautifulSoup(web.get_html_page(), "html.parser")
 
 It gets the current session. You can use this object to do advanced stuff that this API does not support. Here are some details: [requests documentation](docs.python-requests.org/en/master/user/advanced/#session-objects).
 
-#### 2.7. get_url
+#### 2.1.7. get_url
 ```python
     def get_url(self):
 ```
