@@ -12,7 +12,7 @@
 
 ### 2.1. Public functions
 
-#### 2.1 Constructor
+#### 2.1. Constructor
 ```python
     def __init__(self):
 ```
@@ -36,7 +36,7 @@ The constructor does not expect any argument.
 - It creates the session object,
 - And it initializes attributes.
 
-#### 2.2 connect
+#### 2.2. connect
 
 ```python
     def connect(self, url, payload=None, auth_token_name=None,
@@ -68,7 +68,7 @@ You are almost done! The last thing to check is the url. Sometimes, you write yo
 - `auth_token_name {[type]}`: It contains the name of the authentification token input `(default: {None})`,
 - `session_reset {bool}`: Change it to true if you want to reset your browsing session (it will forget everything) `(default: {False})`.
 
-#### 2.3 reset_session
+#### 2.3. reset_session
 ```python
     def reset_session(self):
 ```
@@ -76,7 +76,7 @@ You are almost done! The last thing to check is the url. Sometimes, you write yo
 
 It resets the current session. The API will disconnect from the website. However, you are still able to use `get_html_page` or `get_url`.
 
-#### 2.4 get_response
+#### 2.4. get_response
 ```python
     def get_response(self):
 ```
@@ -84,5 +84,73 @@ It resets the current session. The API will disconnect from the website. However
 
 It gets the response of the current page. The object returned is the response from the last connect() call. You can use this object to do advanced stuff that this API does not support. Here are some details: [requests documentation](docs.python-requests.org/en/master/user/advanced/#session-objects).
 
+#### 2.5. get_html_page
+```python
+    def get_html_page(self):
+```
+**Description:**
+
+It gets the HTML content of the page in bytes. Obviously, you need to connect to a website before. It can be used by [BeautifulSoup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) to scrape the content of the website page.
+```python
+bs = BeautifulSoup(web.get_html_page(), "html.parser")
+```
+
+#### 2.6. get_session
+```python
+    def get_session(self):
+```
+**Description:**
+
+It gets the current session. You can use this object to do advanced stuff that this API does not support. Here are some details: [requests documentation](docs.python-requests.org/en/master/user/advanced/#session-objects).
+
+#### 2.7. get_url
+```python
+    def get_url(self):
+```
+**Description:**
+
+It gets the url of the current page. It is possible that you have been redirected after an authentification, or a connect.
+
 ### 2.2. Private functions
->todo
+
+#### 2.2.1. __verify_website_session__
+```python
+    def __verify_website_session__(self, url):
+```
+**Description:**
+
+It resets the session if the url given has a different base from the last accessed url. It means that it resets the session if the user has changed website.
+
+**Arguments:**
+- `url {str}`: Website to access
+
+#### 2.2.2. __get_url_base__
+```python
+    def __get_url_base__(self, url):
+```
+**Description:**
+
+It retrieves the url base. For example, with https://google.com/something/ it will return google.com.
+
+**Arguments:**
+- `url {str}`: The url which you want the base.
+
+**Returns:**
+- `str`: The url base.
+
+#### 2.2.3. __is_url_valid__
+```python
+    def __is_url_valid__(self, url, qualifying=('scheme', 'netloc')):
+```
+**Description:**
+
+It validates the url.
+
+**Arguments:**
+- `url {str}`: The url to validate.
+
+**Keyword Arguments:**
+- qualifying {tuple of str} -- Min attributes to define the url as a valid one (default: ('scheme', 'netloc')).
+
+**Returns:**
+- `boolean` -- True if the url is valid, false otherwise.
