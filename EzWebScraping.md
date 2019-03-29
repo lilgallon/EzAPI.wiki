@@ -1,0 +1,88 @@
+# EzWebScraping documentation
+
+## 1. Tutorials
+### 1.1 Scrape website without authentification
+> todo
+
+### 1.2 Scrape website with authentification
+>todo
+
+## 2. EzWebScraping class
+>todo
+
+### 2.1. Public functions
+
+#### 2.1 Constructor
+```python
+    def __init__(self):
+```
+**Description:**
+
+The constructor does not expect any argument.
+- It gets the logger. It will log only if the user has created one. Here is an example:
+```python
+    logger = logging.getLogger()
+    logger.setLevel(logging.DEBUG)
+    formatter = logging.Formatter('%(asctime)s ' +
+                                  '-- %(levelname)s ' +
+                                  '-- [%(filename)s:%(lineno)s ' +
+                                  '-- %(funcName)s() ] ' +
+                                  '-- %(message)s')
+    stream_handler = logging.StreamHandler()
+    stream_handler.setLevel(logging.DEBUG)
+    stream_handler.setFormatter(formatter)
+    logger.addHandler(stream_handler)
+```
+- It creates the session object,
+- And it initializes attributes.
+
+#### 2.2 connect
+
+```python
+    def connect(self, url, payload=None, auth_token_name=None,
+                postRequest=True, session_reset=False):
+```
+
+**Description:**
+
+It connects to the specified URL. If you want to perform a login (that requires login information), you need to specify `payload` and probably `auth_token_name` (some websites do not want this information). Each website login implementation is different, so you will have to find the right values for your website. Here is an explanation.
+Inspect the `<form>` content in the specified website. Look for the username input, and write the content of its name somewhere. Then, do the same thing for the password field. Once it is done, the payload variable should look like this:
+```python
+    payload = {
+        <username-input-name>: <your-username>,
+        <password-input-name>: <your-password>
+    }
+```
+(friendly remember: do not push to git your personal info).
+Now, we will take a look to the "authentification token name". Some websites require it. Look for an input which name is something like "csrfmiddlewaretoken" or "csrf_token", or "authenticity_token" or ... . Once you found it, copy its name attribute, and pass it in this function: `auth_token_name = <authentification-token-name-that-you-found>`.
+
+Okay, just few things left. Now, take a look at the `<form>` tag, and if "method" attribute value is "get", change postRequest to false. Otherwise postRequest is already true, so it's fine!
+
+You are almost done! The last thing to check is the url. Sometimes, you write your personal information on a page, and the login is performed on a different page. To know that, take a look to the `<form>` tag. There should be an "action" attribute. It indicates where the login will be performed. If the website is https://github.com/, and the action is "/session", you need to put https://github.com/session, for the url (instead of https://github.com/login in this case).
+
+**Arguments:**
+- url {str} -- The url where the login is performed (take alook at the "action" attribute of the <form> tag)
+
+**Keyword Arguments:**
+- `payload {dict}`: It contains your personal information if you want to perform a login `(default: {None})`,
+- `auth_token_name {[type]}`: It contains the name of the authentification token input `(default: {None})`,
+- `session_reset {bool}`: Change it to true if you want to reset your browsing session (it will forget everything) `(default: {False})`.
+
+#### 2.3 reset_session
+```python
+    def reset_session(self):
+```
+**Description:**
+
+It resets the current session. The API will disconnect from the website. However, you are still able to use `get_html_page` or `get_url`.
+
+#### 2.4 get_response
+```python
+    def get_response(self):
+```
+**Description:**
+
+It gets the response of the current page. The object returned is the response from the last connect() call. You can use this object to do advanced stuff that this API does not support. Here are some details: [requests documentation](docs.python-requests.org/en/master/user/advanced/#session-objects).
+
+### 2.2. Private functions
+>todo
