@@ -34,6 +34,18 @@ progress_window.close()
 ```
 
 # 2. EzProgressBar class
+
+- Public functions:
+    - [Constructor](#211-constructor)
+    - [set_progress](#212-set_progress)
+    - [set_icon](#213-set_icon)
+    - [set_title](#214-set_title)
+    - [set_description](#215-set_description)
+    - [center_window](#216-center_window)
+    - [close](#217-close)
+- Private function:
+    - [__update__](#221-__update__)
+
 ## 2.1 Public functions
 ### 2.1.1 Constructor
 ```python
