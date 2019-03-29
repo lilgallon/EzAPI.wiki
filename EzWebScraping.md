@@ -48,6 +48,8 @@ The constructor does not expect any argument.
 - It creates the session object,
 - And it initializes attributes.
 
+***
+
 ### 2.1.2. connect
 
 ```python
@@ -83,6 +85,8 @@ You are almost done! The last thing to check is the url. Sometimes, you write yo
 **Returns:**
 - `boolean`: True whether or not the connection was a success.
 
+***
+
 ### 2.1.3. reset_session
 ```python
     def reset_session(self):
@@ -90,6 +94,8 @@ You are almost done! The last thing to check is the url. Sometimes, you write yo
 **Description:**
 
 It resets the current session. The API will disconnect from the website. However, you are still able to use `get_html_page` or `get_url`.
+
+***
 
 ### 2.1.4. get_response
 ```python
@@ -108,6 +114,8 @@ It gets the response of the current page. The object returned is the response fr
 
 **Returns:**
 - `session`: The current page response.
+
+***
 
 ### 2.1.5. get_html_page
 ```python
@@ -130,6 +138,8 @@ bs = BeautifulSoup(web.get_html_page(), "html.parser")
 **Returns:**
 - `bytes`: HTML code of the current page.
 
+***
+
 ### 2.1.6. get_session
 ```python
     def get_response(self, ignore_connect_status=False):
@@ -140,6 +150,8 @@ It gets the current session. You can use this object to do advanced stuff that t
 
 **Returns:**
 - `session`: The session object (from the "requests" lib).
+
+***
 
 ### 2.1.7. get_url
 ```python
@@ -165,6 +177,8 @@ It resets the session if the url given has a different base from the last access
 **Arguments:**
 - `url {str}`: Website to access
 
+***
+
 ### 2.2.2. __get_url_base__
 ```python
     def __get_url_base__(self, url):
@@ -178,6 +192,8 @@ It retrieves the url base. For example, with https://google.com/something/ it wi
 
 **Returns:**
 - `str`: The url base.
+
+***
 
 ### 2.2.3. __is_url_valid__
 ```python
