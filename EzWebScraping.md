@@ -54,7 +54,7 @@ The constructor does not expect any argument.
 
 ```python
     def connect(self, url, payload=None, auth_token_name=None,
-                postRequest=True, session_reset=False):
+                use_post_request=True, session_reset=False):
 ```
 
 **Description:**
@@ -70,7 +70,7 @@ Inspect the `<form>` content in the specified website. Look for the username inp
 (friendly remember: do not push to git your personal info).
 Now, we will take a look to the "authentification token name". Some websites require it. Look for an input which name is something like "csrfmiddlewaretoken" or "csrf_token", or "authenticity_token" or ... . Once you found it, copy its name attribute, and pass it in this function: `auth_token_name = <authentification-token-name-that-you-found>`.
 
-Okay, just few things left. Now, take a look at the `<form>` tag, and if "method" attribute value is "get", change postRequest to false. Otherwise postRequest is already true, so it's fine!
+Okay, just few things left. Now, take a look at the `<form>` tag, and if "method" attribute value is "get", change use_post_requestto false. Otherwise use_post_requestis already true, so it's fine!
 
 You are almost done! The last thing to check is the url. Sometimes, you write your personal information on a page, and the login is performed on a different page. To know that, take a look to the `<form>` tag. There should be an "action" attribute. It indicates where the login will be performed. If the website is https://github.com/, and the action is "/session", you need to put https://github.com/session, for the url (instead of https://github.com/login in this case).
 
