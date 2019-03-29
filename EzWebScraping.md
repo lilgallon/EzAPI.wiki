@@ -93,15 +93,25 @@ It resets the current session. The API will disconnect from the website. However
 
 #### 2.1.4. get_response
 ```python
-    def get_response(self):
+    def get_response(self, ignore_connect_status=False):
 ```
 **Description:**
 
 It gets the response of the current page. The object returned is the response from the last connect() call. You can use this object to do advanced stuff that this API does not support. Here are some details: [requests documentation](docs.python-requests.org/en/master/user/advanced/#session-objects).
 
+**Keyword Arguments:**
+- ignore_connect_status `{bool}` -- If set to true, exceptions will not be raised. In some cases, even if the connection failed, the response object is not empty. In this case, you have to check if the returned value is None. **Warning**: If you ignore the connect status, the result can be the one of a page that you connected before (it gives the illusion that the result is the right one, but it is the one of a previous connection). (default: {False})
+
+**Raises:**
+- `Exception`: If connect was not called, or the first one failed, then it is impossible to find the page response.
+- `Exception`: If the last connect failed, then it is impossible to find the page response.
+
+**Returns:**
+- `session`: The current page response.
+
 #### 2.1.5. get_html_page
 ```python
-    def get_html_page(self):
+    def get_html_page(self, ignore_connect_status=False):
 ```
 **Description:**
 
@@ -110,13 +120,26 @@ It gets the HTML content of the page in bytes. Obviously, you need to connect to
 bs = BeautifulSoup(web.get_html_page(), "html.parser")
 ```
 
+**Keyword Arguments:**
+- ignore_connect_status {bool} -- If set to true, exceptions will not be raised. In some cases, even if the connection failed, the page content is not empty. In this case, you have to check if the returned value is None. *Warning*: If you ignore the connect status, the result can be the one of a page that you connected before (it gives the illusion that the result is the right one, but it is the one of a previous connection). (default: {False})
+
+**Raises:**
+- `Exception`: If connect was not called, then it is impossible to find the page content.
+- `Exception`: If the last connect failed, then it is impossible to find the page content.
+
+**Returns:**
+- `bytes`: HTML code of the current page.
+
 #### 2.1.6. get_session
 ```python
-    def get_session(self):
+    def get_response(self, ignore_connect_status=False):
 ```
 **Description:**
 
 It gets the current session. You can use this object to do advanced stuff that this API does not support. Here are some details: [requests documentation](docs.python-requests.org/en/master/user/advanced/#session-objects).
+
+**Returns:**
+- `session`: The session object (from the "requests" lib).
 
 #### 2.1.7. get_url
 ```python
@@ -125,6 +148,9 @@ It gets the current session. You can use this object to do advanced stuff that t
 **Description:**
 
 It gets the url of the current page. It is possible that you have been redirected after an authentification, or a connect.
+
+**Returns:**
+- `str`: The current page URL.
 
 ### 2.2. Private functions
 
