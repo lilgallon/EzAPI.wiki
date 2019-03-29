@@ -80,6 +80,9 @@ You are almost done! The last thing to check is the url. Sometimes, you write yo
 - `auth_token_name {[type]}`: It contains the name of the authentification token input `(default: {None})`,
 - `session_reset {bool}`: Change it to true if you want to reset your browsing session (it will forget everything) `(default: {False})`.
 
+**Returns:**
+- `boolean`: True whether or not the connection was a success.
+
 #### 2.1.3. reset_session
 ```python
     def reset_session(self):
