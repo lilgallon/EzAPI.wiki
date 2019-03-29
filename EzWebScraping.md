@@ -1,13 +1,13 @@
 # EzWebScraping documentation
 
-## 1. Tutorials
-### 1.1 Scrape website without authentification
+# 1. Tutorials
+## 1.1 Scrape website without authentification
 > todo
 
-### 1.2 Scrape website with authentification
+## 1.2 Scrape website with authentification
 >todo
 
-## 2. EzWebScraping class
+# 2. EzWebScraping class
 
 - Public functions:
     - [Constructor](#211-constructor)
@@ -22,9 +22,9 @@
     - [__get_url_base__](#222-get_url_base)
     - [__is_url_valid__](#223-is_url_valid)
 
-### 2.1. Public functions
+## 2.1. Public functions
 
-#### 2.1.1. Constructor
+### 2.1.1. Constructor
 ```python
     def __init__(self):
 ```
@@ -48,7 +48,7 @@ The constructor does not expect any argument.
 - It creates the session object,
 - And it initializes attributes.
 
-#### 2.1.2. connect
+### 2.1.2. connect
 
 ```python
     def connect(self, url, payload=None, auth_token_name=None,
@@ -83,7 +83,7 @@ You are almost done! The last thing to check is the url. Sometimes, you write yo
 **Returns:**
 - `boolean`: True whether or not the connection was a success.
 
-#### 2.1.3. reset_session
+### 2.1.3. reset_session
 ```python
     def reset_session(self):
 ```
@@ -91,7 +91,7 @@ You are almost done! The last thing to check is the url. Sometimes, you write yo
 
 It resets the current session. The API will disconnect from the website. However, you are still able to use `get_html_page` or `get_url`.
 
-#### 2.1.4. get_response
+### 2.1.4. get_response
 ```python
     def get_response(self, ignore_connect_status=False):
 ```
@@ -109,7 +109,7 @@ It gets the response of the current page. The object returned is the response fr
 **Returns:**
 - `session`: The current page response.
 
-#### 2.1.5. get_html_page
+### 2.1.5. get_html_page
 ```python
     def get_html_page(self, ignore_connect_status=False):
 ```
@@ -130,7 +130,7 @@ bs = BeautifulSoup(web.get_html_page(), "html.parser")
 **Returns:**
 - `bytes`: HTML code of the current page.
 
-#### 2.1.6. get_session
+### 2.1.6. get_session
 ```python
     def get_response(self, ignore_connect_status=False):
 ```
@@ -141,7 +141,7 @@ It gets the current session. You can use this object to do advanced stuff that t
 **Returns:**
 - `session`: The session object (from the "requests" lib).
 
-#### 2.1.7. get_url
+### 2.1.7. get_url
 ```python
     def get_url(self):
 ```
@@ -152,9 +152,9 @@ It gets the url of the current page. It is possible that you have been redirecte
 **Returns:**
 - `str`: The current page URL.
 
-### 2.2. Private functions
+## 2.2. Private functions
 
-#### 2.2.1. __verify_website_session__
+### 2.2.1. __verify_website_session__
 ```python
     def __verify_website_session__(self, url):
 ```
@@ -165,7 +165,7 @@ It resets the session if the url given has a different base from the last access
 **Arguments:**
 - `url {str}`: Website to access
 
-#### 2.2.2. __get_url_base__
+### 2.2.2. __get_url_base__
 ```python
     def __get_url_base__(self, url):
 ```
@@ -179,7 +179,7 @@ It retrieves the url base. For example, with https://google.com/something/ it wi
 **Returns:**
 - `str`: The url base.
 
-#### 2.2.3. __is_url_valid__
+### 2.2.3. __is_url_valid__
 ```python
     def __is_url_valid__(self, url, qualifying=('scheme', 'netloc')):
 ```
