@@ -34,10 +34,12 @@ bs_scraper = BeautifulSoup(web.get_html_page(), "html.parser")
 Before doing anything, you will need to find specific information in your website. For this tutorial, we will use the https://github.com/. My browser display language is French, I'm sorry for that (not really important though).
 
 - First of all, find the login page. For github, we have https://github.com/login.
->TODO: Login picture
+
+![illustration](https://github.com/N3ROO/EzAPI/raw/master/EzWebScraping/images/login-screen.PNG)
 
 - Now, right click on the username field, and click on "inspect". It should open the developer window.
->TODO: inspect picture
+
+![illustration](https://github.com/N3ROO/EzAPI/raw/master/EzWebScraping/images/inspect.PNG)
 
 - Few things interest us in the `<form>` tag:
     - (1) The `action` attribute of `<form>`,
@@ -45,7 +47,8 @@ Before doing anything, you will need to find specific information in your websit
     - (3) The `name` attribute of something like "authenticity_token" or "csrfmiddlewaretoken" (**it could be different**, it depends on the website's implementation). Its value is a random set of letters and numbers. However, some websites do not require it, so you can try to authenticate without `auth_token_name` keyword)
     - (4) The `name` attribute of the username input,
     - (5) The `name` attribute of the password input.
->TODO: interesting things picture
+
+![illustration](https://github.com/N3ROO/EzAPI/raw/master/EzWebScraping/images/interesting-things.PNG)
 
 - With (4) and (5), we can create a `payload` variable (which is a dictionary):
 ```python
