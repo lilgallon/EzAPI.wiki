@@ -18,9 +18,9 @@
     - [get_session](#216-get_session)
     - [get_url](#217-get_url)
 - Private functions:
-    - [__verify_website_session__](#221-__verify_website_session__)
-    - [__get_url_base__](#222-__get_url_base__)
-    - [__is_url_valid__](#223-__is_url_valid__)
+    - [__verify_website_session__](#221-verify_website_session)
+    - [__get_url_base__](#222-get_url_base)
+    - [__is_url_valid__](#223-is_url_valid)
 
 ### 2.1. Public functions
 
