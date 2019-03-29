@@ -1,0 +1,1 @@
+*Developer documentation. Updated for version 1.1. Last update : 29/03/19*
