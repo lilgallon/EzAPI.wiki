@@ -30,7 +30,12 @@ bs_scraper = BeautifulSoup(web.get_html_page(), "html.parser")
 ```
 
 ## 1.3 Scrape website with authentification
->todo
+
+Before doing anything, you will need to find specific information in your website. For this tutorial, we will use the https://github.com/.
+
+- First of all, find the login page. For github, we have https://github.com/login.
+- Now, right click on the username field, and click on "inspect element"
+
 
 # 2. EzWebScraping class
 
