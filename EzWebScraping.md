@@ -1,5 +1,3 @@
-# EzWebScraping documentation
-
 # 1. Tutorials
 ## 1.1 Installation
 - Go to github, and copy/paste (or download) [EzWebScraping.py](https://github.com/N3ROO/EzAPI/blob/master/EzWebScraping/EzWebScraping.py). Then, do the same thing for [requirements.txt](https://github.com/N3ROO/EzAPI/blob/master/EzWebScraping/requirements.txt).
