@@ -34,5 +34,113 @@ progress_window.close()
 ```
 
 # 2. EzProgressBar class
+## 2.1 Public functions
+### 2.1.1 Constructor
+```python
+    def __init__(self, win_title, title, description, icon_path=None):
+```
+**Description:**
 
-##
+It inits the window and its components.
+
+**Arguments:**
+- `win_title {str}`: Title of the window,
+- `title {str}`: Title of the progress,
+- `description {str}`: Description of the progress,
+
+**Keyword Arguments:**
+- `icon_path {str}`: The path of the icon : it can be either relative or absolute (default: {'none'}).
+
+***
+
+### 2.1.2 set_progress
+```python
+    def set_progress(self, progress, title='', description=''):
+```
+**Description:**
+
+It changes the information of the progress window :
+- Progress : 0<x<100,
+- Title : if "" then it won't change,
+- Description : if "" then it won't change.
+
+**Arguments:**
+- `progress {int}`: Progression in % (between 0 and 100 included).
+
+**Keyword Arguments:**
+- `title {str}`: Title of the progress (default: {''})
+- `description {str}`: Description of the progress (default: {''})
+
+***
+
+### 2.1.3 set_icon
+```python
+    def set_icon(self, icon_path):
+```
+
+**Description:**
+
+It changes the window icon.
+
+**Arguments:**
+- `icon_path {str}`: The path of the icon : it can be either relative or absolute (default: {'none'}).
+
+***
+
+### 2.1.4 set_title
+```python
+    def set_title(self, title):
+```
+
+**Description:**
+
+It changes the progress title.
+
+**Arguments:**
+- `description {str}`: The new title.
+
+***
+
+### 2.1.5 set_description
+```python
+    def set_description(self, description):
+```
+
+**Description:**
+
+It changes the progress description.
+
+**Arguments:**
+- `description {str}`: The new description.
+
+***
+
+### 2.1.6 center_window
+```python
+    def center_window(self):
+```
+
+**Description:**
+
+It centers the window.
+
+***
+
+### 2.1.7 close
+```python
+    def close(self):
+```
+
+**Description:**
+
+It closes the window.
+
+## 2.2. Private function
+### 2.2.1 __update__
+```python
+    def __update__(self):
+```
+
+**Description:**
+
+It updates the window.
