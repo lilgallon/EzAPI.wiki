@@ -19,7 +19,7 @@ from EzWebScraping import EzWebScraping
 ez_scraper = EzWebScraping()
 ```
 
-- Now, you can connect to a website of your choice:
+- Now, you can connect to a website of your choice (it returns false if it failed):
 ```python
 ez_scraper.connect('https://github.com/)
 ```
@@ -31,10 +31,38 @@ bs_scraper = BeautifulSoup(web.get_html_page(), "html.parser")
 
 ## 1.3 Scrape website with authentification
 
-Before doing anything, you will need to find specific information in your website. For this tutorial, we will use the https://github.com/.
+Before doing anything, you will need to find specific information in your website. For this tutorial, we will use the https://github.com/. My browser display language is French, I'm sorry for that (not really important though).
 
 - First of all, find the login page. For github, we have https://github.com/login.
-- Now, right click on the username field, and click on "inspect element"
+>TODO: Login picture
+
+- Now, right click on the username field, and click on "inspect". It should open the developer window.
+>TODO: inspect picture
+
+- Few things interest us in the `<form>` tag:
+    - (1) The `action` attribute of `<form>`,
+    - (2) The `method` attribute of `<form>`,
+    - (3) The `name` attribute of something like "authenticity_token" or "csrfmiddlewaretoken" (**it could be different**, it depends on the website's implementation). Its value is a random set of letters and numbers. However, some websites do not require it, so you can try to authenticate without `auth_token_name` keyword)
+    - (4) The `name` attribute of the username input,
+    - (5) The `name` attribute of the password input.
+>TODO: interesting things picture
+
+- With (4) and (5), we can create a `payload` variable (which is a dictionary):
+```python
+payload = {
+    "login": "my_login",      # <username-input-name>: <your-username>,
+    "password": "my_password" # <password-input-name>: <your-password>
+}
+```
+
+- With (1), we can update the login URL to the URL where the login is performed. In this case, it will be `https://github.com/session` instead of `https://github.com/login` because action="**/session**"
+
+- With (2) and (3), we can finally call the connect() function with the right values (it will return false if it failed):
+```python
+scraper.connect('http://github.com/session',
+                payload=payload,
+                auth_token_name="authenticity_token")
+```
 
 
 # 2. EzWebScraping class
