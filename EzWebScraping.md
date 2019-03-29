@@ -1,10 +1,35 @@
 # EzWebScraping documentation
 
 # 1. Tutorials
-## 1.1 Scrape website without authentification
-> todo
+## 1.1 Installation
+- Go to github, and copy/paste (or download) [EzWebScraping.py](https://github.com/N3ROO/EzAPI/blob/master/EzWebScraping/EzWebScraping.py). Then, do the same thing for [requirements.txt](https://github.com/N3ROO/EzAPI/blob/master/EzWebScraping/requirements.txt).
+- Open a terminal in the folder where is located requirements.txt, and type:
+```shell
+pip install -r requirements.txt
+```
+- Now that you have the required libraries, you can put EzWebScraping.py in your project, by writing:
+```python
+from EzWebScraping import EzWebScraping
+```
 
-## 1.2 Scrape website with authentification
+## 1.2 Scrape website without authentification
+
+- Create an instance of EzWebScraping:
+```python
+ez_scraper = EzWebScraping()
+```
+
+- Now, you can connect to a website of your choice:
+```python
+ez_scraper.connect('https://github.com/)
+```
+
+- You can scrape the content of the website with your favorite library (mine is [BeautifulSoup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/))
+```
+bs_scraper = BeautifulSoup(web.get_html_page(), "html.parser")
+```
+
+## 1.3 Scrape website with authentification
 >todo
 
 # 2. EzWebScraping class
